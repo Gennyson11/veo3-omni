@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia Oficial de Acesso — Flow Ultra + Omni Flash + Veo 3.1 Lite</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base: Fundo #F8FAFC, cards brancos #FFFFFF, bordas #E2E8F0, destaques #2563EB */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-subtle-dots {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .step-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-card:hover {
+            border-color: #93C5FD;
+            box-shadow: 0 18px 36px -12px rgba(37, 99, 235, 0.10);
+            transform: translateY(-2px);
+        }
+
+        .step-card.completed {
+            border-color: #86EFAC;
+            background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+        }
+
+        .step-card.completed .step-num {
+            background-color: #DCFCE7;
+            border-color: #86EFAC;
+            color: #16A34A;
+        }
+
+        .step-card.completed .btn-check {
+            background-color: #F0FDF4;
+            border-color: #86EFAC;
+            color: #15803D;
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF !important;
+            }
+            header, .no-print {
+                display: none !important;
+            }
+            .step-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-subtle-dots selection:bg-blue-100 selection:text-blue-900 pb-20">
+
+    <!-- Barra Superior Fixa com Logo JT e Progresso Interativo -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/92 border-b border-slate-200/90">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+                        JT
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 block leading-tight">
+                            Guia Oficial de Acesso
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 block">
+                            Flow Ultra • Omni Flash • Veo 3.1 Lite
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end min-w-[210px]">
+                    <div class="flex flex-col items-end flex-1 sm:w-44">
+                        <span id="progress-label" class="text-xs font-semibold text-slate-600 mb-1">
+                            0 de 4 etapas concluídas
+                        </span>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="progress-fill" class="h-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="resetProgress()" class="no-print inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-xs font-medium text-slate-600 hover:text-[#1D4ED8] transition-all active:scale-95 cursor-pointer shrink-0" title="Reiniciar progresso">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span class="hidden sm:inline">Reiniciar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white shadow-xl text-sm font-medium border border-slate-700">
+            <div class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <span id="toast-message">Copiado com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-9">
+
+        <!-- Cabeçalho Hero -->
+        <section class="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-9 shadow-sm mb-8 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-4">
+                <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                Flow by MK • Ultra Studio
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
+                Flow Ultra + <span class="text-[#2563EB]">Omni Flash</span> + Veo 3.1 Lite
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Siga as 4 etapas abaixo para acessar a extensão Flow by MK, selecionar um servidor ativo, escolher o modelo ideal e começar a gerar seus vídeos com tranquilidade.
+            </p>
+        </section>
+
+        <!-- Lista de Etapas -->
+        <div class="space-y-7">
+
+            <!-- ETAPA 1 -->
+            <article id="card-step-1" data-step="1" class="step-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="step-num w-11 h-11 rounded-xl bg-[#EFF6FF] border border-blue-200 flex items-center justify-center font-extrabold text-[#2563EB] text-base shrink-0 transition-colors">
+                            1
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                Abrir a extensão e fazer login
+                            </h2>
+                            <span class="text-xs sm:text-sm text-slate-500 font-medium">
+                                Use qualquer uma das credenciais abaixo
+                            </span>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleStep(1)" class="btn-check no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-slate-50 hover:border-blue-300 hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-all cursor-pointer shrink-0">
+                        <span class="check-label">Marcar concluída</span>
+                    </button>
+                </div>
+
+                <div class="sm:pl-14">
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Após abrir o navegador, clique no ícone da extensão <strong class="font-semibold text-slate-900">Flow by MK</strong> na barra superior e entre com um dos dois logins abaixo:
+                    </p>
+
+                    <!-- Duas Caixas de Credenciais Lado a Lado -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <!-- Acesso 1 -->
+                        <div class="rounded-xl bg-[#EFF6FF] border border-blue-200 p-4">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-3 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                                Acesso 1
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Usuário</span>
+                                        <span class="font-mono text-sm font-semibold text-slate-900 truncate block select-all">avd3k7p8m1</span>
+                                    </div>
+                                    <button onclick="copyText('avd3k7p8m1', 'Usuário do Acesso 1')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer shrink-0">
+                                        Copiar
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Senha</span>
+                                        <span class="font-mono text-sm font-semibold text-slate-900 truncate block select-all">W6@cF2#hQ9tY</span>
+                                    </div>
+                                    <button onclick="copyText('W6@cF2#hQ9tY', 'Senha do Acesso 1')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer shrink-0">
+                                        Copiar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acesso 2 -->
+                        <div class="rounded-xl bg-[#EFF6FF] border border-blue-200 p-4">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-3 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                                Acesso 2
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Usuário</span>
+                                        <span class="font-mono text-sm font-semibold text-slate-900 truncate block select-all">avf2n7w9k4</span>
+                                    </div>
+                                    <button onclick="copyText('avf2n7w9k4', 'Usuário do Acesso 2')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer shrink-0">
+                                        Copiar
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Senha</span>
+                                        <span class="font-mono text-sm font-semibold text-slate-900 truncate block select-all">S3@tM6#xP8jV</span>
+                                    </div>
+                                    <button onclick="copyText('S3@tM6#xP8jV', 'Senha do Acesso 2')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer shrink-0">
+                                        Copiar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mockup Visual Clicável da Etapa 1 (Flow by MK - Login) -->
+                    <div class="rounded-2xl bg-slate-50 border border-[#E2E8F0] overflow-hidden shadow-sm">
+                        <div class="px-4 py-2.5 bg-slate-100 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                </div>
+                                <span class="text-xs font-medium text-slate-600 truncate">Extensão "Flow by MK — Ultra Studio Edition" (Tela de Login)</span>
+                            </div>
+                            <button onclick="openLightbox('step-1')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                </svg>
+                                Ampliar
+                            </button>
+                        </div>
+
+                        <div onclick="openLightbox('step-1')" id="visual-step-1" class="relative cursor-zoom-in group bg-[#1F1F23]">
+                            <svg viewBox="0 0 760 450" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Fundo navegador escuro -->
+                                <rect width="760" height="450" fill="#2A2A2E" />
+                                <!-- Barra superior navegador -->
+                                <rect x="0" y="0" width="760" height="52" fill="#1E1E22" />
+                                <rect x="24" y="12" width="460" height="28" rx="14" fill="#323236" />
+                                <!-- Ícone extensão Flow by MK na barra superior -->
+                                <circle cx="526" cy="26" r="17" fill="#52525B" stroke="#EF4444" stroke-width="2" />
+                                <circle cx="526" cy="26" r="11" fill="#FFFFFF" />
+                                <rect x="520" y="21" width="12" height="10" rx="2" fill="#DC2626" />
+                                <!-- Setas vermelhas apontando para a extensão -->
+                                <line x1="472" y1="-2" x2="508" y2="18" stroke="#EF4444" stroke-width="3" />
+                                <polygon points="512,20 502,20 508,12" fill="#EF4444" />
+                                <line x1="578" y1="68" x2="544" y2="42" stroke="#EF4444" stroke-width="3" />
+                                <polygon points="540,39 549,40 543,48" fill="#EF4444" />
+
+                                <!-- Popup da Extensão Flow by MK -->
+                                <rect x="195" y="64" width="370" height="366" rx="22" fill="#130D0E" stroke="#451A1E" stroke-width="1.5" />
+                                <rect x="195" y="64" width="370" height="90" rx="22" fill="url(#mkHeaderGrad1)" opacity="0.35" />
+                                <defs>
+                                    <linearGradient id="mkHeaderGrad1" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#991B1B" />
+                                        <stop offset="100%" stop-color="#130D0E" />
+                                    </linearGradient>
+                                    <linearGradient id="mkBtnGrad1" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#F8B4B4" />
+                                        <stop offset="50%" stop-color="#F43F5E" />
+                                        <stop offset="100%" stop-color="#DC2626" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Logo interno -->
+                                <circle cx="242" cy="106" r="22" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5" />
+                                <rect x="232" y="97" width="20" height="17" rx="4" fill="#DC2626" />
+                                <text x="276" y="102" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="800">Flow by <tspan fill="#F87171">MK</tspan></text>
+                                <text x="276" y="120" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11">Ultra Studio Edition</text>
+
+                                <!-- Badge Signed out -->
+                                <rect x="444" y="88" width="98" height="26" rx="13" fill="#271416" stroke="#7F1D1D" stroke-width="1" />
+                                <circle cx="460" cy="101" r="4" fill="#EF4444" />
+                                <text x="470" y="105" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="11" font-weight="600">Signed out</text>
+
+                                <!-- Título -->
+                                <text x="380" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="800">Sign in to Flow by MK</text>
+                                <text x="380" y="179" text-anchor="middle" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11">Enter your member credentials to unlock Google Flow Ultra.</text>
+
+                                <!-- Destaque vermelho em volta dos campos -->
+                                <rect x="210" y="196" width="340" height="136" rx="8" fill="none" stroke="#EF4444" stroke-width="2.5" />
+
+                                <!-- Campo EMAIL / USERNAME -->
+                                <text x="224" y="216" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em">EMAIL / USERNAME</text>
+                                <rect x="224" y="224" width="312" height="36" rx="10" fill="#1F1B1C" stroke="#3F3F46" stroke-width="1.2" />
+                                <text x="238" y="246" fill="#71717A" font-family="Inter, sans-serif" font-size="12.5">client@example.com</text>
+
+                                <!-- Campo PASSWORD -->
+                                <text x="224" y="278" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em">PASSWORD</text>
+                                <rect x="224" y="286" width="312" height="36" rx="10" fill="#1F1B1C" stroke="#3F3F46" stroke-width="1.2" />
+                                <text x="238" y="309" fill="#71717A" font-family="Inter, sans-serif" font-size="14" letter-spacing="2">••••••••</text>
+
+                                <!-- Botão Sign In -->
+                                <rect x="224" y="346" width="312" height="44" rx="14" fill="url(#mkBtnGrad1)" />
+                                <text x="380" y="373" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14.5" font-weight="700">Sign In  →</text>
+
+                                <!-- Rodapé versão -->
+                                <text x="380" y="412" text-anchor="middle" fill="#6B7280" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.06em">FLOW BY MK • V5.6.0</text>
+                            </svg>
+                            <div class="no-print absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-colors flex items-end justify-end p-3 pointer-events-none">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/90 text-[11px] font-medium text-white shadow">
+                                    Clique para ampliar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ETAPA 2 -->
+            <article id="card-step-2" data-step="2" class="step-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="step-num w-11 h-11 rounded-xl bg-[#EFF6FF] border border-blue-200 flex items-center justify-center font-extrabold text-[#2563EB] text-base shrink-0 transition-colors">
+                            2
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                Selecionar o servidor e entrar no Google Flow
+                            </h2>
+                            <span class="text-xs sm:text-sm text-slate-500 font-medium">
+                                Servidores de 1 a 4 disponíveis
+                            </span>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleStep(2)" class="btn-check no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-slate-50 hover:border-blue-300 hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-all cursor-pointer shrink-0">
+                        <span class="check-label">Marcar concluída</span>
+                    </button>
+                </div>
+
+                <div class="sm:pl-14">
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                        Escolha um servidor (<strong class="font-semibold text-slate-900">server1</strong> até <strong class="font-semibold text-slate-900">server4</strong>) no menu suspenso da extensão e clique em <strong class="font-semibold text-slate-900">Sign in to Google Flow</strong> para logar automaticamente.
+                    </p>
+
+                    <!-- Alerta Amarelo (Callout) -->
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-sm font-medium mb-6">
+                        <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>
+                            <strong>Dica:</strong> se um servidor não estiver funcionando, basta voltar na extensão, trocar para outro número (1 a 4) e clicar novamente em <strong>Sign in to Google Flow</strong>.
+                        </span>
+                    </div>
+
+                    <!-- Mockup Visual Clicável da Etapa 2 (Conectado / Servidor) -->
+                    <div class="rounded-2xl bg-slate-50 border border-[#E2E8F0] overflow-hidden shadow-sm">
+                        <div class="px-4 py-2.5 bg-slate-100 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                </div>
+                                <span class="text-xs font-medium text-slate-600 truncate">Extensão conectada — Selecione "Server: server3" e clique em "Sign in to Google Flow"</span>
+                            </div>
+                            <button onclick="openLightbox('step-2')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                </svg>
+                                Ampliar
+                            </button>
+                        </div>
+
+                        <div onclick="openLightbox('step-2')" id="visual-step-2" class="relative cursor-zoom-in group bg-[#1F1F23]">
+                            <svg viewBox="0 0 760 470" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="760" height="470" fill="#2A2A2E" />
+                                <rect x="195" y="16" width="370" height="438" rx="22" fill="#130D0E" stroke="#451A1E" stroke-width="1.5" />
+
+                                <!-- Topo -->
+                                <circle cx="240" cy="54" r="20" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5" />
+                                <rect x="231" y="46" width="18" height="15" rx="3" fill="#DC2626" />
+                                <text x="272" y="51" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="800">Flow by <tspan fill="#F87171">MK</tspan></text>
+                                <text x="272" y="67" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11">Ultra Unlimited</text>
+
+                                <!-- Badge Connected -->
+                                <rect x="444" y="40" width="98" height="26" rx="13" fill="#1C231E" stroke="#166534" stroke-width="1" />
+                                <circle cx="460" cy="53" r="4" fill="#22C55E" />
+                                <text x="470" y="57" fill="#86EFAC" font-family="Inter, sans-serif" font-size="11" font-weight="600">Connected</text>
+
+                                <!-- Card Usuário -->
+                                <rect x="218" y="88" width="324" height="58" rx="14" fill="#1F191A" stroke="#3F2D2F" stroke-width="1" />
+                                <circle cx="248" cy="117" r="16" fill="#FFFFFF" />
+                                <rect x="240" y="110" width="16" height="13" rx="3" fill="#DC2626" />
+                                <circle cx="261" cy="129" r="5" fill="#22C55E" stroke="#1F191A" stroke-width="2" />
+                                <text x="276" y="113" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">avd3k7p8m1</text>
+                                <text x="276" y="129" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11">avd3k7p8m1</text>
+                                <rect x="444" y="104" width="84" height="24" rx="12" fill="url(#mkBtnGrad1)" />
+                                <text x="486" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">ULTRA ∞</text>
+
+                                <!-- Card MK Credits -->
+                                <rect x="218" y="158" width="324" height="104" rx="14" fill="#1F1315" stroke="#5C1D24" stroke-width="1" />
+                                <text x="236" y="180" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">✦ MK CREDITS</text>
+                                <text x="236" y="212" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="800"><tspan fill="#EF4444">∞</tspan> Unlimited</text>
+                                <rect x="236" y="224" width="288" height="6" rx="3" fill="#3F2124" />
+                                <rect x="236" y="224" width="288" height="6" rx="3" fill="url(#mkBtnGrad1)" />
+                                <text x="236" y="248" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10.5">Membership: <tspan fill="#FFFFFF" font-weight="600">30 days left</tspan></text>
+                                <text x="524" y="248" text-anchor="end" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10.5">Per video: <tspan fill="#FFFFFF" font-weight="600">Included</tspan></text>
+
+                                <!-- Seletor Server -->
+                                <rect x="218" y="274" width="324" height="46" rx="12" fill="#1F1517" stroke="#5C1D24" stroke-width="1.2" />
+                                <text x="238" y="302" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Server</text>
+                                <rect x="308" y="283" width="218" height="28" rx="8" fill="#130D0E" stroke="#3F3F46" stroke-width="1.2" />
+                                <text x="322" y="301" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">server3</text>
+                                <polyline points="506,294 511,299 516,294" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                                <!-- Botão Sign in to Google Flow -->
+                                <rect x="218" y="334" width="324" height="46" rx="14" fill="url(#mkBtnGrad1)" />
+                                <text x="380" y="362" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">▶  Sign in to Google Flow</text>
+
+                                <!-- Botões Refresh / Sign Out -->
+                                <rect x="218" y="390" width="156" height="34" rx="10" fill="#1C191A" stroke="#3F3F46" stroke-width="1" />
+                                <text x="296" y="411" text-anchor="middle" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="12" font-weight="600">↻ Refresh</text>
+                                <rect x="386" y="390" width="156" height="34" rx="10" fill="#1C191A" stroke="#3F3F46" stroke-width="1" />
+                                <text x="464" y="411" text-anchor="middle" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="12" font-weight="600">↪ Sign Out</text>
+
+                                <text x="380" y="442" text-anchor="middle" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="10.5">You're all set. Flow is ready to create.</text>
+                            </svg>
+                            <div class="no-print absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-colors flex items-end justify-end p-3 pointer-events-none">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/90 text-[11px] font-medium text-white shadow">
+                                    Clique para ampliar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ETAPA 3 -->
+            <article id="card-step-3" data-step="3" class="step-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="step-num w-11 h-11 rounded-xl bg-[#EFF6FF] border border-blue-200 flex items-center justify-center font-extrabold text-[#2563EB] text-base shrink-0 transition-colors">
+                            3
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                Selecionar o modelo de vídeo
+                            </h2>
+                            <span class="text-xs sm:text-sm text-slate-500 font-medium">
+                                Omni Flash ou Veo 3.1 Lite
+                            </span>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleStep(3)" class="btn-check no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-slate-50 hover:border-blue-300 hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-all cursor-pointer shrink-0">
+                        <span class="check-label">Marcar concluída</span>
+                    </button>
+                </div>
+
+                <div class="sm:pl-14">
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-3.5">
+                        Quando for gerar vídeos, clique no seletor de modelos e escolha uma das opções recomendadas abaixo:
+                    </p>
+
+                    <!-- Badges / Pills dos Modelos -->
+                    <div class="flex flex-wrap gap-2.5 mb-5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2563EB] text-white text-xs font-bold shadow-xs">
+                            Omni 1.2 Flash
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2563EB] text-white text-xs font-bold shadow-xs">
+                            Omni 1.1 Flash
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xs">
+                            Veo 3.1 - Lite
+                        </span>
+                    </div>
+
+                    <!-- Alerta Amarelo (Callout) -->
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-sm font-medium mb-6">
+                        <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <span>
+                            Se aparecer alguma mensagem dizendo que não está indo, clique nos modelos novamente para destravar. Se persistir, troque o servidor na extensão.
+                        </span>
+                    </div>
+
+                    <!-- Mockup Visual Clicável da Etapa 3 (Dropdown de Modelos do Flow) -->
+                    <div class="rounded-2xl bg-slate-50 border border-[#E2E8F0] overflow-hidden shadow-sm">
+                        <div class="px-4 py-2.5 bg-slate-100 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                </div>
+                                <span class="text-xs font-medium text-slate-600 truncate">Seletor de modelos e configurações de vídeo (720p • 8s • x2)</span>
+                            </div>
+                            <button onclick="openLightbox('step-3')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                </svg>
+                                Ampliar
+                            </button>
+                        </div>
+
+                        <div onclick="openLightbox('step-3')" id="visual-step-3" class="relative cursor-zoom-in group bg-[#000000]">
+                            <svg viewBox="0 0 760 440" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="760" height="440" fill="#000000" />
+                                <text x="200" y="138" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="22" font-weight="500">Start creating</text>
+
+                                <!-- Dropdown de Modelos Aberto -->
+                                <rect x="330" y="24" width="260" height="202" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.4" />
+                                <text x="352" y="56" fill="#F4F4F5" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Omni 1.2 Flash</text>
+                                <text x="352" y="92" fill="#F4F4F5" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Omni 1.1 Flash</text>
+                                <text x="352" y="128" fill="#D4D4D8" font-family="Inter, sans-serif" font-size="13.5" font-weight="500">Veo 3.1 - Quality</text>
+                                <text x="352" y="164" fill="#D4D4D8" font-family="Inter, sans-serif" font-size="13.5" font-weight="500">Veo 3.1 - Fast</text>
+                                <!-- Veo 3.1 - Lite Selecionado -->
+                                <rect x="340" y="180" width="240" height="36" rx="10" fill="#3F3F46" />
+                                <text x="352" y="203" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Veo 3.1 - Lite</text>
+
+                                <!-- Painel de Controles abaixo -->
+                                <rect x="322" y="232" width="276" height="142" rx="14" fill="#111113" stroke="#27272A" stroke-width="1.2" />
+                                <!-- Dropdown fechado -->
+                                <rect x="336" y="242" width="248" height="28" rx="8" fill="#27272A" />
+                                <text x="348" y="260" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Veo 3.1 - Lite</text>
+                                <polygon points="568,253 576,253 572,259" fill="#A1A1AA" />
+
+                                <!-- 360p / 720p -->
+                                <rect x="336" y="278" width="248" height="26" rx="8" fill="#18181B" />
+                                <text x="398" y="295" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">360p</text>
+                                <rect x="460" y="278" width="124" height="26" rx="8" fill="#3F3F46" />
+                                <text x="522" y="295" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">720p</text>
+
+                                <!-- 4s / 6s / 8s -->
+                                <rect x="336" y="310" width="248" height="26" rx="8" fill="#18181B" />
+                                <text x="378" y="327" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">4s</text>
+                                <text x="460" y="327" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">6s</text>
+                                <rect x="502" y="310" width="82" height="26" rx="8" fill="#3F3F46" />
+                                <text x="543" y="327" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">8s</text>
+
+                                <!-- x1 / x2 / x3 / x4 -->
+                                <rect x="336" y="342" width="248" height="26" rx="8" fill="#18181B" />
+                                <text x="367" y="359" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">x1</text>
+                                <rect x="398" y="342" width="62" height="26" rx="8" fill="#3F3F46" />
+                                <text x="429" y="359" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">x2</text>
+                                <text x="491" y="359" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">x3</text>
+                                <text x="553" y="359" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">x4</text>
+
+                                <!-- Barra inferior prompt -->
+                                <rect x="44" y="388" width="672" height="40" rx="20" fill="#111113" stroke="#27272A" stroke-width="1.2" />
+                                <text x="72" y="412" fill="#71717A" font-family="Inter, sans-serif" font-size="13">+   What do you want to create?</text>
+                                <rect x="524" y="395" width="144" height="26" rx="13" fill="#27272A" />
+                                <text x="596" y="412" text-anchor="middle" fill="#E4E4E7" font-family="Inter, sans-serif" font-size="11" font-weight="600">Video • 720p • 8s  x2</text>
+                                <circle cx="690" cy="408" r="13" fill="#27272A" />
+                                <text x="690" y="412" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12">→</text>
+                            </svg>
+                            <div class="no-print absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-colors flex items-end justify-end p-3 pointer-events-none">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/90 text-[11px] font-medium text-white shadow">
+                                    Clique para ampliar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ETAPA 4 -->
+            <article id="card-step-4" data-step="4" class="step-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="step-num w-11 h-11 rounded-xl bg-[#EFF6FF] border border-blue-200 flex items-center justify-center font-extrabold text-[#2563EB] text-base shrink-0 transition-colors">
+                            4
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                Pronto, é só gerar seus vídeos
+                            </h2>
+                            <span class="text-xs sm:text-sm text-slate-500 font-medium">
+                                Tudo configurado no Flow Ultra
+                            </span>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleStep(4)" class="btn-check no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-slate-50 hover:border-blue-300 hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-all cursor-pointer shrink-0">
+                        <span class="check-label">Marcar concluída</span>
+                    </button>
+                </div>
+
+                <div class="sm:pl-14">
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Agora basta digitar seu prompt no campo <strong class="font-semibold text-slate-900">What do you want to create?</strong>, ajustar resolução e duração (ex.: <strong class="font-semibold text-slate-900">720p • 8s</strong>) e começar a gerar seus vídeos normalmente.
+                    </p>
+
+                    <!-- Mockup Visual Clicável da Etapa 4 (Galeria do Flow) -->
+                    <div class="rounded-2xl bg-slate-50 border border-[#E2E8F0] overflow-hidden shadow-sm">
+                        <div class="px-4 py-2.5 bg-slate-100 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                </div>
+                                <span class="text-xs font-medium text-slate-600 truncate">Galeria de vídeos do Flow Ultra pronta para criação</span>
+                            </div>
+                            <button onclick="openLightbox('step-4')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                </svg>
+                                Ampliar
+                            </button>
+                        </div>
+
+                        <div onclick="openLightbox('step-4')" id="visual-step-4" class="relative cursor-zoom-in group bg-[#0A0A0C]">
+                            <svg viewBox="0 0 760 360" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="760" height="360" fill="#0A0A0C" />
+
+                                <!-- Top Toolbar Flow -->
+                                <rect x="240" y="14" width="280" height="28" rx="14" fill="#18181B" stroke="#27272A" />
+                                <rect x="292" y="18" width="26" height="20" rx="6" fill="#3F3F46" />
+                                <text x="270" y="32" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">⌕</text>
+                                <text x="305" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11">▦</text>
+                                <text x="342" y="32" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">▷</text>
+                                <text x="380" y="32" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">▤</text>
+                                <text x="418" y="32" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">◫</text>
+                                <text x="456" y="32" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">≡</text>
+
+                                <!-- Botão Try the new Flow Agent -->
+                                <rect x="596" y="14" width="122" height="28" rx="14" fill="#18181B" stroke="#27272A" />
+                                <text x="657" y="32" text-anchor="middle" fill="#E4E4E7" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Try the new Flow Agent</text>
+                                <circle cx="734" cy="28" r="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+
+                                <text x="24" y="66" fill="#E4E4E7" font-family="Inter, sans-serif" font-size="13" font-weight="600">Today</text>
+
+                                <!-- Grade de Cards de Vídeos Gerados -->
+                                <g transform="translate(24, 80)">
+                                    <rect x="0" y="0" width="94" height="148" rx="10" fill="url(#vidGrad1)" />
+                                    <rect x="106" y="0" width="94" height="148" rx="10" fill="url(#vidGrad2)" />
+                                    <rect x="212" y="0" width="94" height="148" rx="10" fill="url(#vidGrad3)" />
+                                    <rect x="318" y="0" width="94" height="148" rx="10" fill="url(#vidGrad1)" />
+                                    <rect x="424" y="0" width="94" height="148" rx="10" fill="url(#vidGrad2)" />
+                                    <rect x="530" y="0" width="94" height="148" rx="10" fill="url(#vidGrad3)" />
+                                    <rect x="636" y="0" width="76" height="148" rx="10" fill="url(#vidGrad1)" />
+
+                                    <!-- Play Labels -->
+                                    <text x="10" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Ep03-Clip02</text>
+                                    <text x="116" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Ep03-Clip01</text>
+                                    <text x="222" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Scene 03</text>
+                                    <text x="328" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Scene 04</text>
+                                    <text x="434" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Scene 05</text>
+                                    <text x="540" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">▶ Scene 06</text>
+                                </g>
+
+                                <defs>
+                                    <linearGradient id="vidGrad1" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#334155" />
+                                        <stop offset="100%" stop-color="#1E293B" />
+                                    </linearGradient>
+                                    <linearGradient id="vidGrad2" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#475569" />
+                                        <stop offset="100%" stop-color="#0F172A" />
+                                    </linearGradient>
+                                    <linearGradient id="vidGrad3" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3F3F46" />
+                                        <stop offset="100%" stop-color="#18181B" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Card horizontal abaixo -->
+                                <rect x="24" y="242" width="184" height="58" rx="10" fill="#1E293B" stroke="#334155" />
+                                <text x="38" y="276" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">3D Character Credits Sheet</text>
+
+                                <!-- Barra Inferior "What do you want to create?" -->
+                                <rect x="190" y="308" width="380" height="38" rx="19" fill="#18181B" stroke="#27272A" stroke-width="1.2" />
+                                <text x="214" y="331" fill="#71717A" font-family="Inter, sans-serif" font-size="11.5">+   What do you want to create?</text>
+                                <rect x="410" y="314" width="124" height="26" rx="13" fill="#27272A" />
+                                <text x="472" y="331" text-anchor="middle" fill="#E4E4E7" font-family="Inter, sans-serif" font-size="10" font-weight="600">Video • 720p • 8s  x2</text>
+                                <circle cx="550" cy="327" r="12" fill="#27272A" />
+                                <text x="550" y="331" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">→</text>
+                            </svg>
+                            <div class="no-print absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-colors flex items-end justify-end p-3 pointer-events-none">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/90 text-[11px] font-medium text-white shadow">
+                                    Clique para ampliar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="mt-14 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p class="font-medium text-slate-700">JoviTools Studio • Guia Oficial de Acesso — Flow Ultra + Omni Flash + Veo 3.1 Lite</p>
+            <div class="no-print flex items-center gap-4">
+                <button onclick="copyGuideLink()" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#2563EB] transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copiar link do guia
+                </button>
+                <span class="text-slate-300">|</span>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#2563EB] transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Imprimir / Salvar PDF
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Modal Lightbox em Tela Cheia -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out no-print">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-2xl cursor-default">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
+                <span id="lightbox-title" class="text-xs sm:text-sm font-semibold text-slate-800 truncate">Visualização Ampliada</span>
+                <button onclick="closeLightbox()" class="p-1.5 rounded-lg bg-slate-200 hover:bg-[#2563EB] text-slate-700 hover:text-white transition-colors cursor-pointer shrink-0" aria-label="Fechar visualização">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="lightbox-content" class="p-2 sm:p-4 bg-slate-900 flex items-center justify-center">
+                <!-- Conteúdo clonado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lógica Interativa -->
+    <script>
+        const TOTAL_STEPS = 4;
+        const STORAGE_KEY = 'flow_ultra_guide_progress_v1';
+        let completedSteps = new Set();
+
+        const STEP_TITLES = {
+            'step-1': '1. Abrir a extensão e fazer login — Flow by MK',
+            'step-2': '2. Selecionar o servidor (1 a 4) e entrar no Google Flow',
+            'step-3': '3. Selecionar o modelo de vídeo — Omni Flash ou Veo 3.1 Lite',
+            'step-4': '4. Pronto, é só gerar seus vídeos no Flow Ultra'
+        };
+
+        // Carrega progresso salvo no localStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    completedSteps = new Set(JSON.parse(saved));
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar o progresso.');
+            }
+            updateUI();
+        }
+
+        // Salva progresso no localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSteps]));
+            } catch (e) {
+                console.warn('Não foi possível salvar o progresso.');
+            }
+        }
+
+        // Alterna status de conclusão da etapa
+        function toggleStep(step) {
+            if (completedSteps.has(step)) {
+                completedSteps.delete(step);
+            } else {
+                completedSteps.add(step);
+                if (completedSteps.size === TOTAL_STEPS) {
+                    showToast('Todas as 4 etapas foram concluídas!');
+                }
+            }
+            saveProgress();
+            updateUI();
+        }
+
+        // Reinicia o progresso
+        function resetProgress() {
+            completedSteps.clear();
+            saveProgress();
+            updateUI();
+            showToast('Progresso reiniciado.');
+        }
+
+        // Atualiza UI dos cards e barra de progresso
+        function updateUI() {
+            document.querySelectorAll('.step-card').forEach(card => {
+                const step = Number(card.dataset.step);
+                const label = card.querySelector('.check-label');
+                if (completedSteps.has(step)) {
+                    card.classList.add('completed');
+                    if (label) label.textContent = 'Concluída ✓';
+                } else {
+                    card.classList.remove('completed');
+                    if (label) label.textContent = 'Marcar concluída';
+                }
+            });
+
+            const pct = Math.round((completedSteps.size / TOTAL_STEPS) * 100);
+            const fill = document.getElementById('progress-fill');
+            const progressLabel = document.getElementById('progress-label');
+            if (fill) fill.style.width = `${pct}%`;
+            if (progressLabel) progressLabel.textContent = `${completedSteps.size} de ${TOTAL_STEPS} etapas concluídas`;
+        }
+
+        // Copia texto usando execCommand (compatível com iFrames)
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label || 'Texto'} copiado!`);
+            } catch (err) {
+                showToast('Não foi possível copiar.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Copia link atual do guia
+        function copyGuideLink() {
+            copyText(window.location.href, 'Link do guia');
+        }
+
+        // Exibe notificação Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2500);
+        }
+
+        // Abre Lightbox ampliado para qualquer mockup SVG
+        function openLightbox(stepId) {
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            const title = document.getElementById('lightbox-title');
+            const container = document.getElementById(`visual-${stepId}`);
+            if (!modal || !content || !title || !container) return;
+
+            title.textContent = STEP_TITLES[stepId] || 'Visualização Ampliada';
+            content.innerHTML = '';
+
+            const svgEl = container.querySelector('svg');
+            if (svgEl) {
+                const clone = svgEl.cloneNode(true);
+                clone.className = 'w-full h-auto max-h-[82vh] rounded-xl';
+                content.appendChild(clone);
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fecha Lightbox
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        document.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
